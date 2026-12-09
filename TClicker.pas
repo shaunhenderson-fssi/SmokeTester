@@ -4400,14 +4400,14 @@ var
     Result := StringReplace(
       Result,
       '{TODAY-16Y}',
-      FormatDateTime('dd/mm/yyyy', IncYear(Date, -16)),
+      FormatDateTime('d/mm/yyyy', IncYear(Date, -16)),
       [rfReplaceAll, rfIgnoreCase]
     );
 
     Result := StringReplace(
       Result,
       '{TODAY-18Y}',
-      FormatDateTime('dd/mm/yyyy', IncYear(Date, -18)),
+      FormatDateTime('d/mm/yyyy', IncYear(Date, -18)),
       [rfReplaceAll, rfIgnoreCase]
     );
   end;
