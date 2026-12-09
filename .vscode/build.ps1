@@ -6,10 +6,12 @@ param(
     [switch]$RunAfterBuild
 )
 
+$exeFile = "SmokeTester" # This is the name of the output executable file
+
 $ErrorActionPreference = "Stop"
 
 $rootDir = Split-Path -Parent $PSScriptRoot
-$projectPath = Join-Path $rootDir "SmokeTester.dproj"
+$projectPath = Join-Path $rootDir "$exeFile.dproj"
 if (-not $env:BDS) {
     $env:BDS = "C:\Apps\RAD\Studio\23.0"
 }
@@ -21,7 +23,7 @@ if (-not (Test-Path $rsvarsPath)) {
 }
 
 if (-not (Test-Path $projectPath)) {
-    Write-Error "SmokeTester project not found: $projectPath"
+    Write-Error "$exeFile project not found: $projectPath"
     exit 1
 }
 
@@ -56,11 +58,11 @@ if (-not $msbuild) {
     exit 1
 }
 
-$exePath = Join-Path $rootDir "Win32\$Config\SmokeTester.exe"
+$exePath = Join-Path $rootDir "Win32\$Config\$exeFile.exe"
 $commandLine = 'call "{0}" >nul && "{1}" "{2}" /t:{3} /p:Config={4} /p:Platform=Win32 /verbosity:minimal' -f `
     $rsvarsPath, $msbuild, $projectPath, $Target, $Config
 
-Write-Host "=== $Target SmokeTester ($Config, Win32) ==="
+Write-Host "=== $Target $exeFile ($Config, Win32) ==="
 Write-Host "Project: $projectPath"
 Write-Host "MSBuild: $msbuild"
 & $env:ComSpec /d /s /c $commandLine
